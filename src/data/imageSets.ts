@@ -94,7 +94,11 @@ import recipeGenius4b from "@/assets/recipe-genius/recipe-4b.png";
 import recipeGenius5b from "@/assets/recipe-genius/recipe-5b.png";
 import recipeGenius6b from "@/assets/recipe-genius/recipe-6b.png";
 import recipeGenius7b from "@/assets/recipe-genius/recipe-7b.png";
-
+import openAlz1 from "@/assets/open-alzheimers/open-alz-1.png";
+import openAlz2 from "@/assets/open-alzheimers/open-alz-2.png";
+import openAlz3 from "@/assets/open-alzheimers/open-alz-3.png";
+import openAlz4 from "@/assets/open-alzheimers/open-alz-4.png";
+import openAlz5 from "@/assets/open-alzheimers/open-alz-5.png";
 
 type AltFormatter = (index: number) => string | undefined;
 
@@ -185,6 +189,11 @@ export const imageSets = {
       recipeGenius6b,
       recipeGenius7b,
     ],
+  }),
+  // Placeholder images until real screenshots are added.
+  openAlzheimers: createImageSet({
+    prefix: "oa",
+    desktop: [openAlz1, openAlz2, openAlz3, openAlz4, openAlz5],
   }),
 } as const;
 

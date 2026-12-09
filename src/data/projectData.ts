@@ -21,7 +21,7 @@ export type Project = {
   description: ProjectDescription;
   details: ProjectDetails;
   liveUrl: string;
-  githubUrl: string;
+  githubUrl?: string;
   images: CarouselImage[];
   imagesPhone: CarouselImage[];
 };
@@ -35,9 +35,51 @@ const {
   castlesHearts,
   karaokeNight,
   recipeGenius,
+  openAlzheimers,
 } = imageSets;
 
 export const projects: Project[] = [
+  {
+    id: "9",
+    name: "Open Alzheimer's",
+    role: "product lead, data pipeline, AI agents, front-end, back-end",
+    techStack:
+      "Python, TypeScript + React, DuckDB, Claude Code + Codex agents, ClinicalTrials.gov + public research APIs, Cloudflare Workers",
+    summary:
+      "A research engine that searches every neurodegeneration drug trial for shelved drugs that may never have had a fair test, then explains what went wrong and the cheapest way to re-test them, with every claim tied to a quoted, dated public source.",
+    description: {
+      overview:
+        "Open Alzheimer's starts from a simple question: how many dementia drugs were set aside for business or trial-design reasons rather than because the science failed? The engine turns thousands of public trial records into a ranked, evidence-backed list of drugs worth a second look.",
+      steps: [
+        "Pull roughly 9,600 neurodegeneration trials from ClinicalTrials.gov and resolve them to about 2,000 distinct molecules, narrowing to 593 shelved Phase 2+ candidates.",
+        "Flag trials that may not have been a fair test: stopped early for non-scientific reasons, underpowered, never posted results, or run before biomarkers could confirm the right patients.",
+        "Run a team of AI research agents (registry, literature, corporate, statistician, rights, and biology analysts) whose findings must each carry a verbatim quote checked in code against the source document.",
+        "A skeptic, a judge, and a re-test designer weigh the evidence, name a recovery angle the original program never tested, and sketch the smallest trial that could test it.",
+        "Reviewers browse the shortlist, check each model's answers side by side, and record their own calls, which feed back into model accuracy scores.",
+      ],
+    },
+    details: {
+      summary:
+        "The project pairs a Python data and agent pipeline with a TypeScript review app and explorer. Every fact the engine uses is stored with its source, its publication date, and an exact quote, so a reviewer can trace any number back to where it came from. Date fences hide anything published after a cutoff, which makes honest historical backtests possible.",
+      keyFeatures: [
+        "Trial inventory funnel from ClinicalTrials.gov through molecule resolution to a shelved-drug shortlist, reproducible from a dated snapshot.",
+        "Quote-checked evidence: a finding is rejected unless its quote appears character for character in the cited, date-fenced document.",
+        "Cross-family verification, where one AI model family extracts facts and a different family verifies them.",
+        "Review app with a shortlist, per-drug pages, a side-by-side trial review screen with keyboard shortcuts, and a model scoreboard scored against human labels.",
+        "Backtests and frozen forward predictions so the engine's calls can be graded honestly as real outcomes arrive.",
+      ],
+      howBuilt: [
+        "Python 3.12 pipeline managed with uv, storing raw snapshots, DuckDB tables, and Parquet files so every analysis can be rebuilt offline.",
+        "Evidence fetchers for ClinicalTrials.gov, PubMed, Europe PMC, Open Targets, GWAS Catalog, PubChem, SEC EDGAR, and Internet Archive snapshots, each sharing one interface and a date fence.",
+        "Agent work runs as self-contained JSON work packets in Claude Code and Codex sessions, validated on ingest against JSON Schemas, quotes, and date fences, with no paid API calls.",
+        "Review app built with React 19, Vite, Zod contracts, and a Cloudflare Worker API backed by D1, R2, and Cloudflare Access sign-in, plus a local Bun server for offline review.",
+        "Hundreds of offline tests on synthetic fixtures, with live API tests kept behind a separate flag.",
+      ],
+    },
+    liveUrl: "",
+    images: openAlzheimers.desktop,
+    imagesPhone: openAlzheimers.phone,
+  },
   {
     id: "1",
     name: "Recipe Genius",
