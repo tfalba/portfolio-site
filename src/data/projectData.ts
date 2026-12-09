@@ -49,7 +49,7 @@ export const projects: Project[] = [
       "An agent-first research platform for neurodegenerative disease: students connect their own AI agent (Claude or ChatGPT) to an MCP server, claim small, objective research tasks built from open data, and hand in tables that become public, citable datasets.",
     description: {
       overview:
-        "Open Research, part of the Open Alzheimer's nonprofit work, turns students and their AI agents into a distributed research team. Every task is a narrowly defined question over open sources like ClinicalTrials.gov and PubMed, and a row is only accepted when its copied values match the source exactly and its choices are defensible and explained.",
+        "Open Research, part of Careyaya Health Technologies, turns students and their AI agents into a distributed research team. Every task is a narrowly defined question over open sources like ClinicalTrials.gov and PubMed, and a row is only accepted when its copied values match the source exactly and its choices are defensible and explained.",
       steps: [
         "Students sign up on the website with an emailed code, take a short setup quiz, and connect Claude, Claude Code, or ChatGPT to the Open Research MCP server.",
         "Their agent reads a shared playbook, lists open tasks that suit the student, claims one, and reads its one-page brief: the goal, the records, the sources, and columns named so they can't be misread.",
