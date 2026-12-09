@@ -790,14 +790,16 @@ const ProjectCard: React.FC<{ project: ProjectHighlight }> = ({ project }) => {
                 View live
               </a>
             )}
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 px-2 sm:px-3 py-2 font-semibold uppercase tracking-[0.15em] text-xs text-white/90 transition hover:bg-white/80 hover:text-brand-ink"
-            >
-              GitHub
-            </a>
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 px-2 sm:px-3 py-2 font-semibold uppercase tracking-[0.15em] text-xs text-white/90 transition hover:bg-white/80 hover:text-brand-ink"
+              >
+                GitHub
+              </a>
+            )}
           </div>
       </div>
 
