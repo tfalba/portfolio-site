@@ -100,6 +100,11 @@ import openResearch2 from "@/assets/open-research/open-research-2.png";
 import openResearch3 from "@/assets/open-research/open-research-3.png";
 import openResearch4 from "@/assets/open-research/open-research-4.png";
 import openResearch5 from "@/assets/open-research/open-research-5.png";
+import openResearch1b from "@/assets/open-research/open-research-1b.png";
+import openResearch2b from "@/assets/open-research/open-research-2b.png";
+import openResearch3b from "@/assets/open-research/open-research-3b.png";
+import openResearch4b from "@/assets/open-research/open-research-4b.png";
+import openResearch5b from "@/assets/open-research/open-research-5b.png";
 
 type AltFormatter = (index: number) => string | undefined;
 
@@ -191,10 +196,10 @@ export const imageSets = {
       recipeGenius7b,
     ],
   }),
-  // Placeholder images until real screenshots are added.
   openResearch: createImageSet({
     prefix: "or",
     desktop: [openResearch1, openResearch2, openResearch3, openResearch4, openResearch5],
+    phone: [openResearch1b, openResearch2b, openResearch3b, openResearch4b, openResearch5b],
   }),
 } as const;
 
