@@ -21,7 +21,7 @@ export type Project = {
   description: ProjectDescription;
   details: ProjectDetails;
   liveUrl: string;
-  githubUrl: string;
+  githubUrl?: string;
   images: CarouselImage[];
   imagesPhone: CarouselImage[];
 };
@@ -35,9 +35,92 @@ const {
   castlesHearts,
   karaokeNight,
   recipeGenius,
+  openResearch,
+  caregiverForum,
 } = imageSets;
 
 export const projects: Project[] = [
+  {
+    id: "10",
+    name: "Caregiver Forum",
+    role: "product lead, design, front-end, back-end",
+    techStack:
+      "TypeScript, TanStack Start + React 19, Mantine, Cloudflare Workers + D1, Drizzle, SQLite full-text search, Vitest",
+    summary:
+      "An anonymous community where family and professional caregivers share what's hardest, learn from people who've been there, and answer short questionnaires that help researchers study what matters to them.",
+    description: {
+      overview:
+        "Caregiver Forum, part of CareYaya Health Technologies, is built for people who are often tired, stretched and wary of sharing personal details. Members need only a username and password, and the forum never asks who they are.",
+      steps: [
+        "Caregivers join anonymously and choose from eleven topics, from getting a diagnosis to end of life.",
+        "They post, reply and press \"Me too\", so the most common problems rise to the top. The person who asked can mark the reply that helped.",
+        "Posts that suggest someone is in crisis still go up, but the writer sees crisis lines right away and moderators are asked to check in first.",
+        "After posting, members may be offered two or three short questions on that topic, stored apart from their account.",
+        "Researchers see anonymous totals, with small groups hidden, and can download the data.",
+      ],
+    },
+    details: {
+      summary:
+        "The forum balances three needs: a kind place to talk, a safe one to moderate, and useful research data that can't be traced to a member. Privacy shaped the design, so there are no emails, analytics or third-party scripts, and questionnaire answers are never linked to an account.",
+      keyFeatures: [
+        "Search across posts and replies, plus similar questions suggested while someone writes a new post.",
+        "A kindness check that runs in the browser and gently flags harsh wording before it's posted.",
+        "A moderation queue for reports, scam signs and shared contact details, with a log of every decision.",
+        "Three questionnaires, including the PHQ-4 mood screen, plus short question sets for each topic.",
+        "Ten calming puzzles that need no account and save nothing.",
+      ],
+      howBuilt: [
+        "Server-rendered with TanStack Start and React 19 on Cloudflare Workers, with forms that work before JavaScript loads.",
+        "D1 database through Drizzle, with SQLite full-text search for posts and replies.",
+        "Safety checks written as small, separately tested modules.",
+        "Unit and end-to-end tests run on every push through GitHub Actions.",
+      ],
+    },
+    liveUrl: "",
+    images: caregiverForum.desktop,
+    imagesPhone: caregiverForum.phone,
+  },
+  {
+    id: "9",
+    name: "Open Research",
+    role: "product lead, design, front-end, back-end, AI workflows",
+    techStack:
+      "TypeScript, MCP server (xmcp), TanStack Start + React, Cloudflare Workers + D1, OAuth 2.1, Claude Code",
+    summary:
+      "An agent-first research platform for neurodegenerative disease: students connect their own AI agent (Claude or ChatGPT) to an MCP server, claim small, objective research tasks built from open data, and hand in tables that become public, citable datasets.",
+    description: {
+      overview:
+        "Open Research, part of CareYaya Health Technologies, turns students and their AI agents into a distributed research team. Every task is a narrowly defined question over open sources like ClinicalTrials.gov and PubMed, and a row is only accepted when its copied values match the source exactly and its choices are defensible and explained.",
+      steps: [
+        "Students sign up on the website with an emailed code, take a short setup quiz, and connect Claude, Claude Code, or ChatGPT to the Open Research MCP server.",
+        "Their agent reads a shared playbook, lists open tasks that suit the student, claims one, and reads its one-page brief: the goal, the records, the sources, and columns named so they can't be misread.",
+        "The agent builds the table row by row, saving checkpoints to the server, then submits it with a note and a list of the sources it retrieved.",
+        "Several students complete the same records; rows that agree are accepted, and disagreements go to a reviewer who checks that each choice is defensible.",
+        "Accepted rows are released as public datasets and papers under CC BY 4.0, with contributors credited, and each trial gets its own page linking back to the data.",
+      ],
+    },
+    details: {
+      summary:
+        "The platform has three parts that share one database: an MCP server that agents talk to, a website for students, the public, and staff, and a question engine that finds new research questions and turns them into open tasks without anyone approving each step. Because the website reuses the server's own logic, students and their agents always see the same open tasks, progress, and credit.",
+      keyFeatures: [
+        "MCP server with tools such as get-playbook, list-tasks, claim-task, save-checkpoint, submit and fetch-source, designed to work in both Claude and ChatGPT connectors.",
+        "Task pages with a one-click claim sentence to send your agent, plus a \"bigger picture\" view showing how each task is a step toward a larger research goal.",
+        "Public datasets, papers, and per-trial pages, with downloads, READMEs, and citation-ready licensing.",
+        "Student progress, levels, badges, and an opt-in leaderboard, with no public ranking of anyone who doesn't choose it.",
+        "A staff Watch page covering the pipeline, question bank, goals, paper reviews, engine controls and user roles.",
+      ],
+      howBuilt: [
+        "MCP server built with xmcp on Cloudflare Workers, with a D1 database through Drizzle and OAuth 2.1 sign-in using Cloudflare's OAuth provider and emailed codes.",
+        "Website built with TanStack Start, React 19 and Mantine on Cloudflare Workers, importing the server's library so both sides share one source of truth.",
+        "Question engine runs as scheduled Claude Code sessions that sweep goals, frame questions, check feasibility, write briefs and open batches, with weekly budgets and a pause switch instead of manual approvals.",
+        "Integration tests start the real Worker and call it over HTTP as several students, replaying tables from earlier hand-run research tasks.",
+        "Deployed to Cloudflare with secrets managed in Infisical and database migrations gated by a reviewed CI job.",
+      ],
+    },
+    liveUrl: "",
+    images: openResearch.desktop,
+    imagesPhone: openResearch.phone,
+  },
   {
     id: "1",
     name: "Recipe Genius",
