@@ -36,9 +36,50 @@ const {
   karaokeNight,
   recipeGenius,
   openResearch,
+  caregiverForum,
 } = imageSets;
 
 export const projects: Project[] = [
+  {
+    id: "10",
+    name: "Caregiver Forum",
+    role: "product lead, design, front-end, back-end",
+    techStack:
+      "TypeScript, TanStack Start + React 19, Mantine, Cloudflare Workers + D1, Drizzle, SQLite full-text search, Vitest",
+    summary:
+      "An anonymous community where family and professional caregivers share what's hardest, learn from people who've been there, and answer short questionnaires that help researchers study what matters to them.",
+    description: {
+      overview:
+        "Caregiver Forum, part of CareYaya Health Technologies, is built for people who are often tired, stretched and wary of sharing personal details. Members need only a username and password, and the forum never asks who they are.",
+      steps: [
+        "Caregivers join anonymously and choose from eleven topics, from getting a diagnosis to end of life.",
+        "They post, reply and press \"Me too\", so the most common problems rise to the top. The person who asked can mark the reply that helped.",
+        "Posts that suggest someone is in crisis still go up, but the writer sees crisis lines right away and moderators are asked to check in first.",
+        "After posting, members may be offered two or three short questions on that topic, stored apart from their account.",
+        "Researchers see anonymous totals, with small groups hidden, and can download the data.",
+      ],
+    },
+    details: {
+      summary:
+        "The forum balances three needs: a kind place to talk, a safe one to moderate, and useful research data that can't be traced to a member. Privacy shaped the design, so there are no emails, analytics or third-party scripts, and questionnaire answers are never linked to an account.",
+      keyFeatures: [
+        "Search across posts and replies, plus similar questions suggested while someone writes a new post.",
+        "A kindness check that runs in the browser and gently flags harsh wording before it's posted.",
+        "A moderation queue for reports, scam signs and shared contact details, with a log of every decision.",
+        "Three questionnaires, including the PHQ-4 mood screen, plus short question sets for each topic.",
+        "Ten calming puzzles that need no account and save nothing.",
+      ],
+      howBuilt: [
+        "Server-rendered with TanStack Start and React 19 on Cloudflare Workers, with forms that work before JavaScript loads.",
+        "D1 database through Drizzle, with SQLite full-text search for posts and replies.",
+        "Safety checks written as small, separately tested modules.",
+        "Unit and end-to-end tests run on every push through GitHub Actions.",
+      ],
+    },
+    liveUrl: "",
+    images: caregiverForum.desktop,
+    imagesPhone: caregiverForum.phone,
+  },
   {
     id: "9",
     name: "Open Research",

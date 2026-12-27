@@ -106,6 +106,17 @@ import openResearch3b from "@/assets/open-research/open-research-3b.png";
 import openResearch4b from "@/assets/open-research/open-research-4b.png";
 import openResearch5b from "@/assets/open-research/open-research-5b.png";
 
+import caregiverForum1 from "@/assets/caregiver-forum/caregiver-forum-1.png";
+import caregiverForum2 from "@/assets/caregiver-forum/caregiver-forum-2.png";
+import caregiverForum3 from "@/assets/caregiver-forum/caregiver-forum-3.png";
+import caregiverForum4 from "@/assets/caregiver-forum/caregiver-forum-4.png";
+import caregiverForum5 from "@/assets/caregiver-forum/caregiver-forum-5.png";
+import caregiverForum1b from "@/assets/caregiver-forum/caregiver-forum-1b.png";
+import caregiverForum2b from "@/assets/caregiver-forum/caregiver-forum-2b.png";
+import caregiverForum3b from "@/assets/caregiver-forum/caregiver-forum-3b.png";
+import caregiverForum4b from "@/assets/caregiver-forum/caregiver-forum-4b.png";
+import caregiverForum5b from "@/assets/caregiver-forum/caregiver-forum-5b.png";
+
 type AltFormatter = (index: number) => string | undefined;
 
 const createImageList = (
@@ -200,6 +211,11 @@ export const imageSets = {
     prefix: "or",
     desktop: [openResearch1, openResearch2, openResearch3, openResearch4, openResearch5],
     phone: [openResearch1b, openResearch2b, openResearch3b, openResearch4b, openResearch5b],
+  }),
+  caregiverForum: createImageSet({
+    prefix: "cf",
+    desktop: [caregiverForum1, caregiverForum2, caregiverForum3, caregiverForum4, caregiverForum5],
+    phone: [caregiverForum1b, caregiverForum2b, caregiverForum3b, caregiverForum4b, caregiverForum5b],
   }),
 } as const;
 
