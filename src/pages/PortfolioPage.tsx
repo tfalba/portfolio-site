@@ -27,6 +27,9 @@ const focusPanels = [
   {
     title: "Current focus",
     items: [
+      "Building AI agents: MCP tools, task orchestration & saved checkpoints",
+      "AI-assisted development with Claude Code & Codex",
+      "Checking AI output against sources, with human review",
       "Product-focused web applications (React + TypeScript)",
       "Design systems & accessible UI",
       "API and data modeling for full-stack features",
@@ -46,6 +49,9 @@ const focusPanels = [
   {
     title: "Tech & tools",
     items: [
+      "Claude Code & Codex",
+      "MCP servers & agent workflows",
+      "Claude & OpenAI APIs",
       "React",
       "TypeScript",
       "Node.js",
