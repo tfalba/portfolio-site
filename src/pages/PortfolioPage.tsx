@@ -5,7 +5,7 @@ import bioQuotes from "../data/bioQuotes";
 import fullHeadshot from "@/assets/headshots/headshot-full.png";
 import { projects, type Project } from "../data/projectData";
 const resumePdf = new URL(
-  "../assets/Tracy Falba Resume Feb 2026.pdf",
+  "../assets/Tracy Falba Resume Dec 2026.pdf",
   import.meta.url
 ).href;
 
@@ -18,14 +18,18 @@ const aboutNarrative: string[] = [
   "Before entering software, I spent more than a decade as a Visiting Assistant Professor and Research Scholar in Economics at Duke University, teaching health economics, public finance, and social insurance while guiding undergraduate research.",
   "I also served as an Associate Research Scientist at Yale University, co-investigating more than $10M in funded health policy research and publishing across economics, medicine, and public policy journals—work that sharpened my data fluency and stakeholder collaboration.",
   "Driven to build tools that make complex decisions clearer, I transitioned into software engineering and product development where I now blend systems thinking with design sensitivity.",
-  "Most recently, I worked as a Software Developer at Levitate, shipping customer-facing features and reusable UI in React, TypeScript, Node, and REST APIs in close partnership with designers and PMs.",
-  "Today I focus on frontend-forward, full-stack work that demands craft, clarity, and measurable impact—especially within finance, health, and education products.",
+  "As a Software Engineer at Levitate, I shipped customer-facing features and reusable UI in React, TypeScript, Node, and REST APIs in close partnership with designers and PMs.",
+  "Since June 2026, I’ve been consulting with CareYaya Health Technologies, where I led development of an AI-assisted evidence review platform that turns clinical trial and publication data into source-linked tables for human review. I also design AI agent workflows and build tools that assess drug-repurposing hypotheses for neurodegenerative disease, checking model outputs against clinical sources.",
+  "Across all of it, I focus on frontend-forward, full-stack work that demands craft, clarity, and measurable impact—especially within finance, health, and education products.",
 ];
 
 const focusPanels = [
   {
     title: "Current focus",
     items: [
+      "Building AI agents: MCP tools, task orchestration & saved checkpoints",
+      "AI-assisted development with Claude Code & Codex",
+      "Checking AI output against sources, with human review",
       "Product-focused web applications (React + TypeScript)",
       "Design systems & accessible UI",
       "API and data modeling for full-stack features",
@@ -35,7 +39,8 @@ const focusPanels = [
   {
     title: "Background snapshot",
     items: [
-      "Software Developer – Levitate",
+      "Consultant – CareYaya Health Technologies",
+      "Software Engineer – Levitate",
       "Economics Faculty – Duke University",
       "Health Policy Research – Yale University",
       "Ph.D. Economics – Stanford University",
@@ -44,6 +49,9 @@ const focusPanels = [
   {
     title: "Tech & tools",
     items: [
+      "Claude Code & Codex",
+      "MCP servers & agent workflows",
+      "Claude & OpenAI APIs",
       "React",
       "TypeScript",
       "Node.js",
@@ -790,14 +798,16 @@ const ProjectCard: React.FC<{ project: ProjectHighlight }> = ({ project }) => {
                 View live
               </a>
             )}
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 px-2 sm:px-3 py-2 font-semibold uppercase tracking-[0.15em] text-xs text-white/90 transition hover:bg-white/80 hover:text-brand-ink"
-            >
-              GitHub
-            </a>
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 px-2 sm:px-3 py-2 font-semibold uppercase tracking-[0.15em] text-xs text-white/90 transition hover:bg-white/80 hover:text-brand-ink"
+              >
+                GitHub
+              </a>
+            )}
           </div>
       </div>
 
